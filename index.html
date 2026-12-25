@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ezra's 2027 planner</title>
+<meta name="claude:search" content="A personal 2027 planner with a year wheel linking to today, goals, habits, a vision board, a journal and to-dos. Burgundy and cream editorial design with serif and script lettering. Also a life planner or vision board tracker.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Mrs+Saint+Delafield&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* layout: centered year wheel as home; each section is a column of panels */
+:root{color-scheme:dark;--bg:#3d111b;--panel:#ffffff0f;--line:#ffffff2b;--fg:#fbf6f2;--mute:#d9bcb8;--petal:#e2b3a4;--lilac:#e2b3a4;--ink:#3d111b;--gold:#f0cfc2;--head:'Bodoni Moda',Didot,Georgia,serif;--script:'Mrs Saint Delafield',cursive}
+.panel{--panel:#3d111b0a;--line:#3d111b2b;--fg:#3d111b;--mute:#86646a;--petal:#7d2634;--lilac:#9a4a52;--ink:#fbf6f2;color:var(--fg);color-scheme:light}
+#app .panel{background:#faf5f1}
+#app .panel :is(input,select,textarea){background:#fff}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:radial-gradient(90% 70% at 0 0,#93404a,transparent 70%) fixed,radial-gradient(80% 90% at 100% 80%,#260a11,transparent 70%) fixed,var(--bg);color:var(--fg);font:400 15px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:lining-nums;min-height:100vh}
+#app{max-width:880px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;text-wrap:balance;line-height:1.1}h1{font-size:clamp(34px,8vw,54px)}h2{font-size:23px}
+em{color:var(--lilac);font-style:italic}
+.center h1{font-size:clamp(52px,13vw,92px);line-height:1;margin-bottom:24px}.center h1 em{display:block;font:400 1.15em/.7 var(--script);margin-top:-.12em;padding-left:1.2em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 13px;cursor:pointer}
+button.main,button.on{background:var(--petal);color:var(--ink);border-color:var(--petal);font-weight:600}
+input,select,textarea{background:#0000002e;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+textarea{width:100%;box-sizing:border-box;resize:vertical}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--petal);flex:none}input[type=range]{accent-color:var(--petal);padding:0;width:100%}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.done{text-decoration:line-through;color:var(--mute)}.mute{color:var(--mute);font-size:13px}
+.x{border:0;background:none;color:var(--mute);padding:2px 6px}
+.bar{height:7px;background:#0003;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--petal)}
+.center{text-align:center}
+svg.wheel{width:min(100%,400px);display:block;margin:12px auto;filter:drop-shadow(0 14px 30px #0006)}
+.wheel a{cursor:pointer}.wheel path{fill:#fbf6f2;stroke:var(--bg);stroke-width:3;transition:fill .2s,transform .2s;transform-origin:200px 200px}
+.wheel a:nth-of-type(2n) path{fill:#ecd3ca}
+.wheel a:hover path,.wheel a:focus-visible path{filter:brightness(1.18);transform:scale(1.035)}
+.wheel text{fill:var(--ink);text-anchor:middle;font:400 19px var(--head);pointer-events:none}.wheel text.s{font:600 10px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.wheel text.c{fill:var(--petal);font:400 40px var(--script)}
+.weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}.weeks i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.stats{display:flex;gap:26px;flex-wrap:wrap}.stats b{display:block;font:400 36px var(--head);color:var(--petal)}
+.vision{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{border-radius:4px;min-height:170px;color:#fff;box-shadow:0 0 0 1px #ffffff40;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover}.card div{padding:12px;font:italic 400 20px/1.2 var(--head);display:flex;justify-content:space-between;gap:6px;overflow-wrap:anywhere}.card .x{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id="app"><p class="mute">Opening your planner…</p></div>
+<script>
+(async()=>{
+const app=document.getElementById('app');
+const CATS={Body:'#66714f',Mind:'#6d5f86',Love:'#b0495c',Work:'#9a5b34',Money:'#7a6a2c',Joy:'#8a2f42'};
+const AFF=['I am allowed to take this one step at a time.','Small things, done often, add up.','I can begin again today.','What I want is worth working toward.','I don’t have to do it all to do something.','I keep the promises I make to myself.','There is room for rest in an ambitious year.'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let items={},view='home',day=today(),cat='All',loaded=false,col=null,assets=null,sample=null,note='',dirty=false,busy='';
+const list=t=>Object.values(items).filter(i=>i.type===t).sort((a,b)=>a.made-b.made);
+const get=id=>items[id]||{};
+function fail(){note='That change didn’t save. Check your connection and try again.';render()}
+let queue={};
+function write(id,fn){queue[id]=(queue[id]||Promise.resolve()).then(fn).catch(fail)}
+function local(){try{localStorage.setItem('p27',JSON.stringify(items))}catch(e){}}
+function put(o){o.made??=Date.now();items[o.id]=o;const c=JSON.parse(JSON.stringify(o));col?write(o.id,()=>col.doc(o.id).set(c)):local()}
+function del(id){delete items[id];col?write(id,()=>col.doc(id).delete()):local()}
+const patch=(id,p)=>put({...get(id),id,...p});
+
+const streak=h=>{let n=0,d=new Date();if(!h.days?.[iso(d)])d.setDate(d.getDate()-1);while(h.days?.[iso(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const pct=g=>g.target>0?Math.min(100,Math.round(100*(g.now||0)/g.target)):g.steps?.length?Math.round(100*g.steps.filter(s=>s.done).length/g.steps.length):g.complete?100:0;
+const task=t=>`<div class="row"><input type="checkbox" aria-label="Done" data-c="task" data-id="${t.id}" ${t.done?'checked':''}><span class="grow ${t.done?'done':''}">${esc(t.text)} <span class="mute">${esc(t.date&&t.date!==day?t.date:'')}</span></span>${!t.done&&t.date!==today()?`<button data-a="move" data-id="${t.id}">→ Today</button>`:''}<button class="x" data-a="del" data-id="${t.id}" aria-label="Delete">✕</button></div>`;
+const adder=(f,ph,extra='')=>`<form class="row" data-f="${f}" ${extra}><input class="grow" name="v" id="in-${f}-${(extra.match(/data-id="(\w+)"/)||[])[1]||''}" placeholder="${ph}" aria-label="${ph}" required><button>Add</button></form>`;
+
+function home(){
+ const s=get('settings'),open=list('task').filter(t=>!t.done);
+ const seg=[['vision','Vision',list('vision').length+' cards'],['today','Today',open.filter(t=>t.date<=today()).length+' left'],['habits','Habits',list('habit').filter(h=>h.days?.[today()]).length+'/'+list('habit').length],['goals','Goals',list('goal').length+' set'],['todo','To-do',open.length+' open'],['journal','Journal',list('journal').length+' written']];
+ const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)].map(n=>n.toFixed(1)).join(' ');
+ const w=seg.map(([k,n,sub],i)=>{const a=i*Math.PI/3,b=a+Math.PI/3,[x,y]=P(130,a+Math.PI/6).split(' ');return `<a href="#${k}" data-v="${k}"><path d="M${P(186,a)}A186 186 0 0 1 ${P(186,b)}L${P(74,b)}A74 74 0 0 0 ${P(74,a)}Z"/><text x="${x}" y="${y}">${n}</text><text class="s" x="${x}" y="${+y+17}">${sub}</text></a>`}).join('');
+ const h=new Date().getHours();
+ return `<div class="center"><p class="mute">Good ${h<12?'morning':h<18?'afternoon':'evening'}, ${esc(s.name||'Ezra')}</p><h1>Your <em>2027</em></h1><svg class="wheel" viewBox="0 0 400 400">${w}<text class="c" x="200" y="207">${esc(s.word||'2027')}</text></svg><p class="mute">Tap a part of your year</p><button class="main" data-v="today">Open today</button></div>
+ <div class="panel" style="margin-top:28px"><h2>Make it yours</h2><div class="row"><label class="grow">Your name<br><input data-c="set" data-k="name" id="s-name" value="${esc(s.name||'Ezra')}"></label><label class="grow">Word of the year<br><input data-c="set" data-k="word" id="s-word" maxlength="12" value="${esc(s.word||'')}" placeholder="One word"></label></div><input data-c="set" data-k="why" id="s-why" value="${esc(s.why||'')}" placeholder="In 2027 I'm building…" aria-label="Your intention for the year">${!list('goal').length&&!list('habit').length?'<button data-a="examples">Fill with example goals and habits</button>':''}</div>${overview()}`}
+
+function overview(){
+ const done=list('task').filter(t=>t.done).length,checks=list('habit').reduce((n,h)=>n+Object.values(h.days||{}).filter(Boolean).length,0);
+ const active=new Set();list('habit').forEach(h=>Object.entries(h.days||{}).forEach(([d,v])=>v&&active.add(d)));list('task').forEach(t=>t.done&&active.add(t.doneOn));list('journal').forEach(j=>active.add(j.date));
+ const weeks=new Set([...active].filter(d=>d?.startsWith('2027')).map(d=>Math.min(51,Math.floor((Date.parse(d)-Date.parse('2027-01-01'))/6048e5))));
+ return `<div class="panel" style="margin-top:14px"><h2>Your year in numbers</h2><div class="stats"><span><b>${done}</b>things done</span><span><b>${checks}</b>habit check-ins</span><span><b>${active.size}</b>days you showed up</span><span><b>${list('journal').length}</b>pages written</span></div><h2>Your 52 <em>weeks</em></h2><div class="weeks">${Array.from({length:52},(_,i)=>`<i title="Week ${i+1}" style="${weeks.has(i)?'background:var(--petal)':''}"></i>`).join('')}</div><span class="mute">A square fills for each week of 2027 you do something here.</span></div>`}
+
+function todayView(){
+ const d=new Date(day+'T12:00'),id='d'+day.replaceAll('-',''),r=get(id),ts=list('task'),mine=ts.filter(t=>t.date===day),late=day===today()?ts.filter(t=>!t.done&&t.date&&t.date<day):[];
+ const n=Math.floor(Date.parse(day)/864e5)+(r.aff||0);
+ return `<div class="row"><div class="grow"><p class="mute" style="margin:0">${d.toLocaleDateString('en-US',{weekday:'long'})}, ${d.getFullYear()}</p><h1><em>${d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}</em></h1></div><button data-a="day" data-n="-1" aria-label="Previous day">‹</button><button data-a="day" data-n="0">Today</button><button data-a="day" data-n="1" aria-label="Next day">›</button></div>
+ <div class="grid"><div class="panel"><h2>Today's affirmation</h2><em style="font:italic 400 21px/1.35 var(--head)">${AFF[n%AFF.length]}</em><div><button data-a="aff">New one</button></div>
+ <h2>Energy</h2><input type="range" min="1" max="5" id="en" data-c="day" data-k="energy" aria-label="Energy, 1 to 5" value="${r.energy||3}"><span class="mute">${r.energy?['Drained','Low','Okay','Good','Glowing'][r.energy-1]:'Not logged yet'}</span><label class="row">Sleep (hours)<input type="number" id="sl" min="0" max="24" step="0.5" style="width:80px" data-c="day" data-k="sleep" value="${esc(r.sleep??'')}"></label></div>
+ <div class="panel"><h2>Today's plan</h2>${late.length?'<span class="mute">From earlier</span>'+late.map(task).join(''):''}${mine.map(task).join('')||'<span class="mute">Nothing planned yet. Add your first thing below.</span>'}${adder('task','Add a task')}
+ <h2>Habits</h2>${list('habit').map(h=>`<label class="row"><input type="checkbox" data-c="habit" data-id="${h.id}" data-d="${day}" ${h.days?.[day]?'checked':''}><span class="grow">${esc(h.text)}</span></label>`).join('')||'<button data-v="habits">Set up habits</button>'}</div></div>`}
+
+function goals(){
+ const gs=list('goal').filter(g=>cat==='All'||g.cat===cat);
+ return `<h1>The year you're <em>building</em></h1><div class="row" style="margin:14px 0">${['All',...Object.keys(CATS)].map(c=>`<button class="${c===cat?'on':''}" data-a="cat" data-n="${c}">${c}</button>`).join('')}</div>
+ <form class="panel" data-f="goal"><div class="row"><input class="grow" name="v" id="ng" placeholder="New goal" aria-label="New goal" required><select name="cat" id="ngc" aria-label="Area">${Object.keys(CATS).map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select><input type="number" name="target" id="ngt" min="0" placeholder="Number target (optional)" aria-label="Number target, optional"><button class="main">Add goal</button></div></form>
+ <div class="grid">${gs.map(g=>`<div class="panel"><div class="row"><span class="grow" style="color:${CATS[g.cat]||'inherit'}">● ${esc(g.cat)} · ${pct(g)}%</span><button class="x" data-a="del" data-id="${g.id}" aria-label="Delete goal">✕</button></div><h2>${esc(g.text)}</h2><div class="bar"><i style="width:${pct(g)}%"></i></div>
+ ${g.target>0?`<label class="row">Progress<input type="number" id="p${g.id}" data-c="now" data-id="${g.id}" value="${+g.now||0}" style="width:100px"> of ${+g.target}</label>`:''}
+ ${(g.steps||[]).map((s,i)=>`<div class="row"><input type="checkbox" aria-label="Step done" data-c="step" data-id="${g.id}" data-i="${i}" ${s.done?'checked':''}><span class="grow ${s.done?'done':''}">${esc(s.t)}</span>${s.done?'':`<button data-a="send" data-id="${g.id}" data-i="${i}">+ Today</button>`}</div>`).join('')}
+ ${adder('step','Add a step',`data-id="${g.id}"`)}<div class="row">${sample?`<button data-a="suggest" data-id="${g.id}">${busy===g.id?'Thinking…':'Suggest steps'}</button>`:''}${!g.target&&!g.steps?.length?`<button data-a="complete" data-id="${g.id}">${g.complete?'Reopen':'Mark complete'}</button>`:''}</div></div>`).join('')||'<p class="mute">No goals here yet. Name one above.</p>'}</div>`}
+
+function habits(){
+ const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+ return `<h1>Your <em>habits</em></h1><div class="panel" style="margin-top:16px">${list('habit').map(h=>`<div class="row"><span class="grow" style="min-width:120px">${esc(h.text)}<br><span class="mute">${streak(h)} day streak</span></span>${ds.map(d=>`<button style="width:36px;padding:5px 0" class="${h.days?.[iso(d)]?'on':''}" data-a="tick" data-id="${h.id}" data-n="${iso(d)}" aria-label="${iso(d)}" aria-pressed="${!!h.days?.[iso(d)]}">${'SMTWTFS'[d.getDay()]}</button>`).join('')}<button class="x" data-a="del" data-id="${h.id}" aria-label="Delete habit">✕</button></div>`).join('')||'<span class="mute">Add a habit, then tap a day to check it off.</span>'}${adder('habit','New habit')}</div>`}
+
+function vision(){
+ return `<h1>What I'm <em>calling in</em></h1><form class="panel" data-f="vision" style="margin-top:16px"><div class="row"><input class="grow" name="v" id="nv" placeholder="A wish, place or feeling" aria-label="Vision card text" required>${assets?'<input type="file" name="img" id="ni" accept="image/*" aria-label="Picture, optional">':''}<button class="main">${busy==='up'?'Adding…':'Add card'}</button></div></form><div class="vision">${list('vision').map((v,i)=>`<div class="card" style="background:${Object.values(CATS)[(i+5)%6]}">${/^\/?_?[\w\/.:-]+$/.test(v.url||'')?`<img src="${esc(v.url)}" alt="">`:'<span></span>'}<div><span>${esc(v.text)}</span><button class="x" data-a="del" data-id="${v.id}" aria-label="Delete card">✕</button></div></div>`).join('')}</div>`}
+
+function journal(){
+ const t=get('j'+today().replaceAll('-',''));
+ return `<h1>Your <em>journal</em></h1><form class="panel" data-f="journal" style="margin-top:16px"><textarea name="v" id="jt" rows="7" aria-label="Today's entry" placeholder="What happened, and what do you want to remember?">${esc(t.text||'')}</textarea><div><button class="main">Save today's page</button></div></form>
+ ${sample?`<div class="panel" style="margin-top:14px"><h2>From your <em>future self</em></h2><p style="white-space:pre-wrap;margin:0">${esc(get('letter').text||'A short letter based on your recent week.')}</p><div><button data-a="letter">${busy==='letter'?'Writing…':'Write this week’s letter'}</button></div></div>`:''}
+ <div class="grid">${list('journal').reverse().map(j=>`<div class="panel"><div class="row"><b class="grow">${esc(j.date)}</b><button class="x" data-a="del" data-id="${j.id}" aria-label="Delete entry">✕</button></div><span style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(j.text)}</span></div>`).join('')}</div>`}
+
+function todo(){
+ const ts=list('task').sort((a,b)=>a.done-b.done);
+ return `<h1>Everything <em>to do</em></h1><div class="panel" style="margin-top:16px">${adder('todo','Add something for later')}${ts.map(task).join('')||'<span class="mute">Your list is clear.</span>'}</div>`}
+
+const VIEWS={home:['Wheel',home],today:['Today',todayView],goals:['Goals',goals],habits:['Habits',habits],vision:['Vision',vision],journal:['Journal',journal],todo:['To-do',todo]};
+function render(){
+ if(!loaded)return;
+ const a=document.activeElement;
+ const drafts={};app.querySelectorAll('form input:not([type=file]),form textarea').forEach(e=>{if(e.id&&e.value!==e.defaultValue)drafts[e.id]=e.value});
+ const y=scrollY,fid=a?.id;
+ app.innerHTML=`<nav aria-label="Sections">${Object.entries(VIEWS).map(([k,[n]])=>`<button class="${k===view?'on':''}" data-v="${k}">${n}</button>`).join('')}</nav>${note?`<p role="alert">${note}</p>`:''}${VIEWS[view][1]()}`;
+ for(const k in drafts){const e=document.getElementById(k);if(e)e.value=drafts[k]}
+ if(fid)document.getElementById(fid)?.focus({preventScroll:true});
+ scrollTo(0,y)}
+function go(v){view=VIEWS[v]?v:'home';note='';app.innerHTML='';render();scrollTo(0,0);try{history.replaceState(null,'','#'+view)}catch(e){}}
+
+app.addEventListener('click',async e=>{
+ const v=e.target.closest('[data-v]');if(v){e.preventDefault();return go(v.dataset.v)}
+ const b=e.target.closest('[data-a]');if(!b)return;const {a,id,n,i}=b.dataset,g=get(id);
+ if(a==='del'){if(b.dataset.sure){del(id)}else{b.dataset.sure=1;b.textContent='Delete?';return}}
+ if(a==='move')patch(id,{date:today()});
+ if(a==='cat')cat=n;
+ if(a==='day'){if(n==='0')day=today();else{const d=new Date(day+'T12:00');d.setDate(d.getDate()+ +n);day=iso(d)}app.innerHTML=''}
+ if(a==='aff'){const k='d'+day.replaceAll('-','');patch(k,{type:'day',aff:(get(k).aff||0)+1})}
+ if(a==='tick')patch(id,{days:{...g.days,[n]:!g.days?.[n]}});
+ if(a==='send')put({id:uid(),type:'task',text:g.steps[i].t,date:today(),done:false,goal:id,step:g.steps[i].t});
+ if(a==='complete')patch(id,{complete:!g.complete});
+ if(a==='examples'){[['Save an emergency fund','Money',3000],['Read 24 books','Mind',24],['Run my first 5K','Body',0]].forEach(([text,c,target],k)=>put({id:uid()+k,type:'goal',text,cat:c,target,now:0,steps:[]}));['Drink water','Move for 20 minutes','Read before bed'].forEach((text,k)=>put({id:uid()+'h'+k,type:'habit',text,days:{}}))}
+ if((a==='suggest'||a==='letter')&&!busy){busy=a==='letter'?'letter':id;render();
+  try{
+   if(a==='suggest'){const r=await sample(`Give 3 short, concrete first steps (under 8 words each) for this goal: ${g.text}. One per line, no numbering.`);const s=r.text.split('\n').map(t=>t.replace(/^[-\d.*• ]+/,'').trim()).filter(Boolean).slice(0,3);if(get(id).id)patch(id,{steps:[...(get(id).steps||[]),...s.map(t=>({t,done:false}))]})}
+   else{const since=iso(new Date(Date.now()-6*864e5));const facts={done:list('task').filter(t=>t.done&&t.doneOn>=since).map(t=>t.text),goals:list('goal').map(x=>x.text+' '+pct(x)+'%'),journal:list('journal').filter(j=>j.date>=since).map(j=>j.text)};const r=await sample('Write a warm, honest letter under 90 words from my future self about this past week. Use only these facts; do not invent events. '+JSON.stringify(facts));patch('letter',{type:'letter',text:r.text})}
+   note=''}catch(x){note='Claude couldn’t answer just now. Try again later.'}
+  busy=''}
+ render()});
+
+app.addEventListener('change',e=>{
+ const el=e.target,{c,id,k,i,d}=el.dataset;if(!c)return;
+ if(c==='task'){const t=get(id);patch(id,{done:el.checked,doneOn:el.checked?today():''});const g=get(t.goal);if(g.id)patch(g.id,{steps:g.steps.map(s=>s.t===t.step?{...s,done:el.checked}:s)})}
+ if(c==='habit')patch(id,{days:{...get(id).days,[d]:el.checked}});
+ if(c==='step')patch(id,{steps:get(id).steps.map((s,n)=>n==i?{...s,done:el.checked}:s)});
+ if(c==='now')patch(id,{now:+el.value});
+ if(c==='set')patch('settings',{type:'settings',[k]:el.value.trim()});
+ if(c==='day')patch('d'+day.replaceAll('-',''),{type:'day',[k]:+el.value});
+ setTimeout(render)});
+
+app.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,t=f.dataset.f,v=f.elements.v.value.trim();if(!v&&t!=='journal')return;const id=uid();
+ if(t==='task')put({id,type:'task',text:v,date:day,done:false});
+ if(t==='todo')put({id,type:'task',text:v,date:'',done:false});
+ if(t==='habit')put({id,type:'habit',text:v,days:{}});
+ if(t==='goal')put({id,type:'goal',text:v,cat:f.elements.cat.value,target:+f.elements.target.value||0,now:0,steps:[]});
+ if(t==='step'){const g=get(f.dataset.id);patch(g.id,{steps:[...(g.steps||[]),{t:v,done:false}]})}
+ if(t==='journal'){const k='j'+today().replaceAll('-','');v?put({...get(k),id:k,type:'journal',date:today(),text:v}):del(k);note=''}
+ if(t==='vision'){if(busy)return;const file=f.elements.img?.files[0];let url='';
+  if(file){busy='up';render();try{url=(await assets.upload(file)).url}catch(x){busy='';note='That picture couldn’t be added. Try a smaller JPEG or PNG.';return render()}busy=''}
+  put({id,type:'vision',text:v,url})}
+ const form=app.querySelector(`[data-f="${t}"]${f.dataset.id?`[data-id="${f.dataset.id}"]`:''}`);
+ if(t!=='journal')form?.reset();
+ render()});
+
+view=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
+function offline(){try{items=JSON.parse(localStorage.getItem('p27'))||{}}catch(e){}note='Saving to this browser only.';loaded=true;render()}
+if(!window.claude?.use)return offline();
+const use=n=>claude.use(n).catch(()=>null);
+const [db,user]=await Promise.all([use('db'),use('user')]);
+const me=user&&await user.id().catch(()=>null);
+use('assets').then(x=>{assets=x;if(view==='vision')render()});
+use('sample').then(x=>{sample=x;if(view==='goals'||view==='journal')render()});
+if(!db||!me)return offline();
+col=db.collection('data/users/'+me+'/items');
+const timer=setTimeout(()=>{if(!loaded)app.innerHTML='<p>Your saved planner is taking too long to load. Reopen the page to try again.</p>'},10000);
+col.onSnapshot(s=>{
+ if(!loaded&&s.metadata?.fromCache&&!s.docs.length)return;
+ items={};s.docs.forEach(d=>items[d.id]={...d.data(),id:d.id});loaded=true;clearTimeout(timer);
+ if(document.activeElement?.matches?.('input:not([type=checkbox]),textarea,select')){dirty=true;return}
+ render()},()=>{app.innerHTML='<p>Your saved planner couldn’t load. Reopen the page to try again.</p>'});
+app.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!app.contains(document.activeElement)){dirty=false;render()}},200));
+})();
+</script>
+
+</body></html>
